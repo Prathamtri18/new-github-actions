@@ -16,7 +16,7 @@ jobs:
                 pwd
             - name: Build Image
               run: |
-                    docker build -t myntra-image .
+                    docker build -t myntra-image ./myntra-github-actions
             - name: Check Docker Image
               run: |
                     docker images
