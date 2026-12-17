@@ -25,5 +25,5 @@ jobs:
             - name: Push Docker Image to ECR
               run: |
                     aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra
-                    docker tag myntra-image:latest 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra:myntra-image:latest
-                    docker push 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra:myntra-image:latest
+                    docker tag myntra-image:latest 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra:myntraV1.1
+                    docker push 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra:myntraV1.1
