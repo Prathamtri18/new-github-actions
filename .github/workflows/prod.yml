@@ -5,9 +5,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout code
-              uses: actions/checkout@v3
-              with:
-                path: myntra-github-actions
+              run: git clone https://github.com/myntra/myntra-github-actions
             - name: Verify code
               run: |
                 cd myntra-github-actions
@@ -26,6 +24,6 @@ jobs:
                 aws-region: ap-south-1
             - name: Push Docker Image to ECR
               run: |
-                    aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntraclone
+                    aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra
                     docker tag myntra-image:latest 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra-image:myntra-image:latest
                     docker push 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra-image:latest
