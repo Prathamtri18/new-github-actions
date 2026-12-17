@@ -10,6 +10,10 @@ jobs:
               run: |
                 cd myntra-github-actions
                 ls -l
+            - name: Enter directory
+              run: |
+                cd myntra-github-actions
+                pwd
             - name: Build Image
               run: |
                     docker build -t myntra-image .
@@ -25,5 +29,5 @@ jobs:
             - name: Push Docker Image to ECR
               run: |
                     aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra
-                    docker tag myntra-image:latest 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra-image:myntra-image:latest
-                    docker push 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra-image:latest
+                    docker tag myntra-image:latest 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra:myntra-image:latest
+                    docker push 215514707925.dkr.ecr.ap-south-1.amazonaws.com/myntra:myntra-image:latest
