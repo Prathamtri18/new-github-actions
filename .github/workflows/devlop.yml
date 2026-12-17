@@ -10,10 +10,6 @@ jobs:
               run: |
                 cd myntra-github-actions
                 ls -l
-            - name: Enter directory
-              run: |
-                cd myntra-github-actions
-                pwd
             - name: Build Image
               run: |
                     docker build -t myntra-image ./myntra-github-actions
