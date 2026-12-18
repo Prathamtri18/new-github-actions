@@ -6,12 +6,10 @@ jobs:
         steps:
             - name: Checkout code
               run: |
-                    git clone https://github.com/Cloud-with-Prashant/myntra-github-actions.git
-                    cd myntra-github-actions
-                    ls -l
+                    git clone https://github.com/Cloud-with-Prashant/myntra-github-action.git
             - name: Build Image
               run: |
-                    docker build -t myntra-image ./myntra-github-actions
+                    docker build -t myntra-image ./myntra-github-action
             - name: Check Docker Image
               run: |
                     docker images
@@ -31,4 +29,6 @@ jobs:
                     aws eks --region ap-south-1 update-kubeconfig --name myntra-cluster   
             - name: Apply Kubernetes Manifests
               run: |
-                    kubectl apply -f k8s/app/   
+                    kubectl apply -f ./myntra-github-actions/k8s/app/deployment-service.yml
+                    kubectl apply -f ./myntra-github-actions/k8s/app/ingress.yml
+                    kubectl apply -f ./myntra-github-actions/k8s/app/svc.yml
