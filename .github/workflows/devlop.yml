@@ -5,11 +5,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout code
-              run: git clone https://github.com/Cloud-with-Prashant/myntra-github-actions.git
-            - name: Verify code
               run: |
-                cd myntra-github-actions
-                ls -l
+                    git clone https://github.com/Cloud-with-Prashant/myntra-github-actions.git
+                    cd myntra-github-actions
+                    ls -l
             - name: Build Image
               run: |
                     docker build -t myntra-image ./myntra-github-actions
