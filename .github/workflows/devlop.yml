@@ -7,9 +7,10 @@ jobs:
             - name: Checkout code
               run: |
                     git clone https://github.com/Cloud-with-Prashant/myntra-github-actions.git
+                    cd myntra-github-actions
             - name: Build Image
               run: |
-                    docker build -t myntra-image ./myntra-github-action
+                    docker build -t myntra-image .
             - name: Check Docker Image
               run: |
                     docker images
