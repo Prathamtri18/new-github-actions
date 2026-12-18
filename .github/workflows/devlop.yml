@@ -31,6 +31,4 @@ jobs:
                     aws eks --region ap-south-1 update-kubeconfig --name myntra-cluster   
             - name: Apply Kubernetes Manifests
               run: |
-                    kubectl apply -f k8s/app/deployment-service.yml
-                    kubectl apply -f k8s/app/svc.yml
-                    kubectl apply -f k8s/app/ingress.yml   
+                    kubectl apply -f k8s/app/   
