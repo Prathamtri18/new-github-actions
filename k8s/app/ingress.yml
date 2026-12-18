@@ -5,7 +5,7 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: alb
     alb.ingress.kubernetes.io/scheme: internet-facing
-    alb.ingress.kubernetes.io/subnets: subnet-0a9da875258f53399,subnet-0058042b61245a3bf,subnet-0de5f6da9243c89b2
+    alb.ingress.kubernetes.io/subnets: subnet-0adcaebc6caecf9e4,subnet-09af13b562668508f,subnet-087b4a331d5c1ec5f
     alb.ingress.kubernetes.io/target-type: ip
 
 spec:
